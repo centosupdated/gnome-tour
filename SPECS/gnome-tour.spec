@@ -8,7 +8,7 @@
 
 Name:           gnome-tour
 Version:        40.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        GNOME Tour and Greeter
 
 # * gnome-tour source code is GPLv3+
@@ -19,6 +19,9 @@ Summary:        GNOME Tour and Greeter
 License:        GPLv3+ and CC-BY-SA
 URL:            https://gitlab.gnome.org/GNOME/gnome-tour
 Source0:        https://download.gnome.org/sources/gnome-tour/40/gnome-tour-%{tarball_version}.tar.xz
+# Updated Japanese translation
+# https://bugzilla.redhat.com/show_bug.cgi?id=2082188
+Source1:        ja.po
 
 BuildRequires:  meson
 BuildRequires:  pkgconfig(glib-2.0)
@@ -159,6 +162,8 @@ A guided tour and greeter for GNOME.
 %prep
 %autosetup -p1 -n %{name}-%{tarball_version}
 
+cp -a %{S:1} po/ja.po
+
 %if ! 0%{?bundled_rust_deps}
 sed -i -e '/\(build_by_default\|install\)/s/true/false/' src/meson.build
 %cargo_prep
@@ -206,6 +211,10 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Tour.des
 
 
 %changelog
+* Fri Sep 02 2022 Kalev Lember <klember@redhat.com> - 40.1-2
+- Update Japanese translation
+- Resolves: rhbz#2082188
+
 * Wed Feb 23 2022 Bilal Elmoussaoui <belmouss@redhat.com> - 41.0-1
 - Fix default focus
   Related: rhbz#2055735
